@@ -45,16 +45,16 @@
     		<script>
     			api = new ForumAPI(); 
     			api.changeCategory(3);
-    			api.loadPosts()
+    			api.loadPosts();
     			api.addListener();
     		</script>
     	
     		<a href="../../index.html">Back</a>
     		<a href="../../post/index.html">Post</a>
-    		<a href="index.html">Refresh</a>
-    		<a href="../official/index.html">Official</a>
-    		<a href="../main/index.html">Main</a>
-    		<a href="../politics/index.html">Politics</a>
+    		<a href="index.html" onclick="checkChance()">Refresh</a>
+    		<a href="../official/index.html" onclick="checkChance()">Official</a>
+    		<a href="../main/index.html" onclick="checkChance()">Main</a>
+    		<a href="../politics/index.html" onclick="checkChance()">Politics</a>
     		
     		<div>
 		      	<h1 class="center-text">Hello, welcome to the FORUMS!</h1>

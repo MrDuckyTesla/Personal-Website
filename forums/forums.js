@@ -93,4 +93,10 @@ class ForumAPI {
 		this.category = cat;
 	  	localStorage.setItem("cat", cat);
 	}
+	
+	checkChance() { 
+		if (Math.random() < 0.001) {
+			window.location.href = "https://mrduckytesla.com/forums/boards/secret/";
+		}
+	}
 }
