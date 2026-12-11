@@ -64,8 +64,8 @@
     	</main>
     	
     	<script>
-    		const boards = ["Official", "Main", "Politics", "Help", "???"]
-    		document.getElementByID("postingTo").textContent = "You are currently posting to " +  boards[Number(localStorage.getItem("cat") ?? 0)] + ".";
+    		const boards = ["Official", "Main", "Politics", "Help", "???"];
+    		document.getElementById("postingTo").textContent = "You are currently posting to " +  boards[Number(localStorage.getItem("cat") ?? 0)] + ".";
     	
 	      	document.getElementById("authForm").addEventListener("submit", async (e) => {
 	      		e.preventDefault();
