@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+  		<title>Forums Main | MrDuckyTesla.com</title>
+  		<meta name="description" content="Personal website belonging to MrDuckyTesla (aka Nico Lamas)">
+    	<!--<script src="https://cdn.jsdelivr.net/npm/p5@1.11.5/lib/p5.js"></script>
+    	<script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.js"></script>-->
+    	<script src="https://cdn.jsdelivr.net/npm/p5@1.11.5/lib/p5.js"></script>
+    	<!-- <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.1/dist/p5.sound.js"></script>-->
+    	<script src="../../../toolkit.js"></script>
+    	<script src="../../../functions.js"></script>
+    	<script src="../../../sketch.js"></script>
+    	<script src="../../../backgrounds.js"></script>
+    	<script src="../../forums.js"></script>
+    
+    	<link rel="stylesheet" type="text/css" href="../../../style.css">
+    	<link rel="icon" type="image/x-icon" href="../../../icon.ico">
+    	<meta charset="utf-8" />
+    	<!-- <script>
+    		 async function checkAuth() {
+    			if (localStorage.getItem("username") != null && localStorage.getItem("authKey") != null) {
+		    		const response = await fetch(
+		    			"https://forum-api.mrduckytesla.com/api/auth?" +
+		    			new URLSearchParams({
+		    				username: localStorage.getItem("username"),
+		    				authkey: localStorage.getItem("authKey")
+		    			})
+		    		);
+		    		if (!response.ok) {window.location.href = "../index.html";}
+    			} else {window.location.href = "../index.html";}
+    		} checkAuth();
+    	</script> -->
+    	
+    	<style>
+    		main > div {
+				margin-top: 60px;
+			}
+    	</style>
+
+  	</head>
+  	<body>
+    	<div id="p5js"></div>
+    	<main>
+    	
+    		<script>
+    			api = new ForumAPI(); 
+    			api.changeCategory(1);
+    			api.loadPosts()
+    			api.addListener();
+    		</script>
+    	
+    		<a href="../../index.html">Back</a>
+    		<a href="../../post/index.html">Post</a>
+    		<a href="index.html">Refresh</a>
+    		<a href="../official/index.html">Official</a>
+    		<a href="../politics/index.html">Politics</a>
+    		<a href="../help/index.html">Help</a>
+    		
+    		<div>
+		      	<h1 class="center-text">Hello, welcome to the FORUMS!</h1>
+		      	<h2 class="center-text">You are currently looking at the MAIN message board.</h2>
+		      	<h2 class="center-text">Please be respectful of others when messaging.</h2>
+	      	</div>
+	      	
+	      	<hr>
+      		
+      		<div id="posts"></div>
+      		
+    	</main>
+    	
+    	
+    	<div id="iframes"></div>
+    
+  	</body>
+</html>
