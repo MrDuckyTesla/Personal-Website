@@ -48,6 +48,7 @@
     		
       		<h1 class="center-text">Hello, welcome to the FORUMS!</h1>
       		<h2 class="center-text">Please be respectful of others when posting.</h2>
+      		<h2 id="postingTo"></h2>
       		
       		<form id="authForm" class="center-text">
 				<input id="title" name="title" type="text" placeholder="Title" maxlength="20" required>
@@ -63,6 +64,9 @@
     	</main>
     	
     	<script>
+    		const boards = ["Official", "Main", "Politics", "Help", "???"]
+    		document.getElementByID("postingTo").textContent = "You are currently posting to " +  boards[Number(localStorage.getItem("cat") ?? 0)] + ".";
+    	
 	      	document.getElementById("authForm").addEventListener("submit", async (e) => {
 	      		e.preventDefault();
 	      		const form = new FormData(e.target);
