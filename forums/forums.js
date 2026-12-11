@@ -83,7 +83,7 @@ class ForumAPI {
 	      			
 	    this.nextpost = postnum - 1;
 	      			
-		for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await loadPost(this.nextpost--, this.category);}
+		for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await this.loadPost(this.nextpost--, this.category);}
 	} 
 	  			
 	async changeCategory(cat) {
