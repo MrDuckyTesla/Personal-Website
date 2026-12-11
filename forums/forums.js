@@ -8,11 +8,7 @@ class ForumAPI {
 	async addListener() {
 		window.addEventListener("scroll", async () => {
 			if (this.loading == false && this.nextpost >= 0 && window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-				try {
-					this.loading = true;
-					for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await this.loadPost(this.nextpost--, this.category);}
-				} 
-				finally {this.loading = false;}
+				this.loadPosts();
 			}
 		});
 	}
@@ -73,8 +69,6 @@ class ForumAPI {
 						
 			document.getElementById("posts").appendChild(postElement);
 			document.getElementById("posts").appendChild(document.createElement("hr"));
-							
-			// console.log(post);
 		}
 	}
 	  			
@@ -94,7 +88,7 @@ class ForumAPI {
 		}
 		finally {this.loading = false;}
 	} 
-	  			
+	
 	async changeCategory(cat) {
 		this.category = cat;
 	  	localStorage.setItem("cat", cat);
