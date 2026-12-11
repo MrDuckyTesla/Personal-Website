@@ -7,11 +7,15 @@ class ForumAPI {
 	
 	async addListener() {
 		window.addEventListener("scroll", async () => {
-			const requests = [];
 			if (this.loading == false && this.nextpost >= 0 && window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-				this.loading = true; 
-				for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(loadPost(this.nextpost--, this.category));}
-			} await Promise.all(requests); this.loading = false;
+				this.loading = true;
+				try {
+					const requests = [];
+					for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(loadPost(this.nextpost--, this.category));}
+					await Promise.all(requests);
+				} 
+				finally {this.loading = false;}
+			}
 		});
 	}
 
@@ -39,7 +43,7 @@ class ForumAPI {
 						
 			const pfp = document.createElement("img");
 			pfp.width="64"; pfp.height="64"; pfp.loading = "lazy"; pfp.decoding = "async";
-			pfp.src = "https://avatars.githubusercontent.com/u/"+params.get("git");
+			pfp.src = "https://avatars.githubusercontent.com/u/"+params.get("git")+"?s=64";
 						
 			const author = document.createElement("p");
 			author.textContent = params.get("author");
