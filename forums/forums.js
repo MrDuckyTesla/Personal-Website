@@ -11,7 +11,7 @@ class ForumAPI {
 				this.loading = true;
 				try {
 					const requests = [];
-					for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(loadPost(this.nextpost--, this.category));}
+					for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(this.loadPost(this.nextpost--, this.category));}
 					await Promise.all(requests);
 				} 
 				finally {this.loading = false;}
@@ -88,8 +88,10 @@ class ForumAPI {
 	    const postnum = Number(await countResponse.text());
 	      			
 	    this.nextpost = postnum - 1;
-	      			
-		for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await this.loadPost(this.nextpost--, this.category);}
+	    
+		const requests = [];
+		for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(this.loadPost(this.nextpost--, this.category));}
+		await Promise.all(requests);
 	} 
 	  			
 	async changeCategory(cat) {
