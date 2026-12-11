@@ -37,8 +37,8 @@ class ForumAPI {
 			postElement.style.paddingTop = "50px";
 						
 			const pfp = document.createElement("img");
+			pfp.width="64"; pfp.height="64"; pfp.loading = "lazy"; pfp.decoding = "async";
 			pfp.src = "https://avatars.githubusercontent.com/u/"+params.get("git");
-			pfp.width="64"; pfp.height="64";
 						
 			const author = document.createElement("p");
 			author.textContent = params.get("author");
