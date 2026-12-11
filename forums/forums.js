@@ -8,11 +8,9 @@ class ForumAPI {
 	async addListener() {
 		window.addEventListener("scroll", async () => {
 			if (this.loading == false && this.nextpost >= 0 && window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-				this.loading = true;
 				try {
-					const requests = [];
-					for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(this.loadPost(this.nextpost--, this.category));}
-					await Promise.all(requests);
+					this.loading = true;
+					for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await this.loadPost(this.nextpost--, this.category);}
 				} 
 				finally {this.loading = false;}
 			}
@@ -81,17 +79,20 @@ class ForumAPI {
 	}
 	  			
 	async loadPosts() {
-		const countResponse = await fetch(
-	    	"https://forum-api.mrduckytesla.com/api/post/count?" +
-	      	new URLSearchParams({cat: this.category})
-		);
-	    const postnum = Number(await countResponse.text());
-	      			
-	    this.nextpost = postnum - 1;
-	    
-		const requests = [];
-		for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(this.loadPost(this.nextpost--, this.category));}
-		await Promise.all(requests);
+		try {
+			this.loading = true;
+			
+			const countResponse = await fetch(
+		    	"https://forum-api.mrduckytesla.com/api/post/count?" +
+		      	new URLSearchParams({cat: this.category})
+			);
+			
+		    const postnum = Number(await countResponse.text());	
+		    this.nextpost = postnum - 1;
+		    
+			for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await this.loadPost(this.nextpost--, this.category);}
+		}
+		finally {this.loading = false;}
 	} 
 	  			
 	async changeCategory(cat) {
