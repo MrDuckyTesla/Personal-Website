@@ -8,8 +8,9 @@ class ForumAPI {
 	async addListener() {
 		window.addEventListener("scroll", async () => {
 			if (this.loading == false && this.nextpost >= 0 && window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-				this.loading = true; for (let i = 0; i < 10 && this.nextpost >= 0; i++) {await loadPost(this.nextpost--, this.category);}
-			} this.loading = false;
+				const requests = []; this.loading = true; 
+				for (let i = 0; i < 10 && this.nextpost >= 0; i++) {requests.push(loadPost(this.nextpost--, this.category));}
+			} await Promise.all(requests); this.loading = false;
 		});
 	}
 
